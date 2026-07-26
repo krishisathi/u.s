@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>কৃষক প্রোফাইল · কৃষি প্ল্যাটফর্ম</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e8f4fd 0%, #d4e8f5 50%, #e3f0fa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .float-bg {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 4rem;
+            opacity: 0.06;
+        }
+        .float-bg:nth-child(1) { top: 5%; left: 3%; animation: floatAnim 12s ease-in-out infinite; }
+        .float-bg:nth-child(2) { bottom: 8%; right: 4%; animation: floatAnim 14s ease-in-out infinite reverse; }
+        .float-bg:nth-child(3) { top: 40%; right: 2%; font-size: 3rem; animation: floatAnim 10s ease-in-out infinite; }
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        .app-container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 48px;
+            box-shadow: 0 40px 100px rgba(30, 80, 150, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 0 80px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            padding: 0;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            padding: 24px 24px 16px;
+            border-bottom: 2px solid rgba(33, 150, 243, 0.08);
+            background: linear-gradient(135deg, rgba(227, 240, 250, 0.3), rgba(187, 222, 251, 0.2));
+        }
+        .app-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .app-header .logo .icon {
+            background: linear-gradient(135deg, #42a5f5, #1a73e8);
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.25);
+        }
+        .app-header .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1a3a5c;
+        }
+        .app-header .logo h1 span {
+            color: #1a73e8;
+        }
+        .app-header .subtitle {
+            font-size: 0.7rem;
+            color: #5a7a9a;
+            margin-top: 2px;
+            padding-left: 56px;
+        }
+
+        /* ===== SEARCH SECTION ===== */
+        .search-section {
+            padding: 20px 24px 16px;
+        }
+        .search-section h2 {
+            font-size: 1.1rem;
+            color: #1a3a5c;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .search-section h2 i {
+            color: #1a73e8;
+        }
+        .search-section p {
+            font-size: 0.8rem;
+            color: #4a6a8a;
+            margin-bottom: 14px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 60px;
+            padding: 4px;
+            border: 2px solid rgba(33, 150, 243, 0.12);
+            transition: 0.3s;
+        }
+        .search-box:focus-within {
+            border-color: #42a5f5;
+            box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.08);
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px 18px;
+            font-size: 1rem;
+            outline: none;
+            color: #1a3a5c;
+            font-family: 'Inter', sans-serif;
+        }
+        .search-box input::placeholder {
+            color: rgba(26, 58, 92, 0.3);
+        }
+        .search-box button {
+            background: linear-gradient(135deg, #42a5f5, #1a73e8);
+            border: none;
+            padding: 14px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+        }
+        .search-box button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+        }
+        .search-box button:active {
+            transform: scale(0.96);
+        }
+        .search-box button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        .search-hint {
+            font-size: 0.65rem;
+            color: #5a7a9a;
+            margin-top: 8px;
+            padding-left: 4px;
+        }
+
+        /* ===== LOADING ===== */
+        .loading-container {
+            display: none;
+            padding: 30px 24px;
+            text-align: center;
+        }
+        .loading-container.show {
+            display: block;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(33, 150, 243, 0.1);
+            border-top: 4px solid #1a73e8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loading-container p {
+            color: #4a6a8a;
+            font-size: 0.9rem;
+        }
+
+        /* ===== PROFILE SECTION ===== */
+        .profile-section {
+            display: none;
+            padding: 0 24px 24px;
+        }
+        .profile-section.show {
+            display: block;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, #e3f0fa, #f0f7fd);
+            border-radius: 28px;
+            padding: 20px;
+            border: 2px solid rgba(33, 150, 243, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #bbdefb, #90caf9);
+            border: 3px solid #1a73e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            color: #1a3a5c;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(33, 150, 243, 0.15);
+        }
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a3a5c;
+        }
+        .profile-info .farmer-id {
+            font-size: 0.75rem;
+            color: #4a6a8a;
+            font-weight: 600;
+            background: rgba(33, 150, 243, 0.08);
+            padding: 2px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 2px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Status Badge with Blinking Dot */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .status-badge.active {
+            background: rgba(76, 175, 80, 0.12);
+            color: #2e7d32;
+        }
+        .status-badge.pending {
+            background: rgba(255, 193, 7, 0.12);
+            color: #f57c00;
+        }
+        .status-badge.verified {
+            background: rgba(33, 150, 243, 0.12);
+            color: #1565c0;
+        }
+        .status-badge.rejected {
+            background: rgba(244, 67, 54, 0.12);
+            color: #c62828;
+        }
+
+        /* Blinking dot */
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+            background-color: #ccc;
+            transition: background-color 0.3s;
+        }
+        .status-dot.active {
+            background-color: #43a047;
+            animation: blink 1.2s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Wallet Card */
+        .wallet-card {
+            background: linear-gradient(135deg, #42a5f5, #1a73e8);
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.2);
+        }
+        .wallet-card .label {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .wallet-card .points {
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+        }
+        .wallet-card .points i {
+            font-size: 1.4rem;
+            margin-right: 4px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid rgba(33, 150, 243, 0.06);
+            transition: 0.3s;
+        }
+        .info-card:hover {
+            border-color: rgba(33, 150, 243, 0.15);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        .info-card .label {
+            font-size: 0.55rem;
+            font-weight: 600;
+            color: #5a7a9a;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .info-card .value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a3a5c;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+        .info-card .value i {
+            color: #1a73e8;
+            margin-right: 4px;
+        }
+
+        /* Documents */
+        .doc-list {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid rgba(33, 150, 243, 0.06);
+            margin-bottom: 16px;
+        }
+        .doc-list h4 {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #5a7a9a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        .doc-list h4 i {
+            color: #1a73e8;
+        }
+        .doc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(33, 150, 243, 0.04);
+        }
+        .doc-item:last-child {
+            border-bottom: none;
+        }
+        .doc-item .name {
+            font-size: 0.8rem;
+            color: #1a3a5c;
+            font-weight: 500;
+        }
+        .doc-item .name i {
+            color: #1a73e8;
+            width: 20px;
+        }
+        .doc-item .status {
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 40px;
+        }
+        .doc-item .status.uploaded {
+            background: rgba(76, 175, 80, 0.12);
+            color: #2e7d32;
+        }
+        .doc-item .status.pending {
+            background: rgba(255, 193, 7, 0.12);
+            color: #f57c00;
+        }
+
+        /* Services */
+        .services-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .services-tags .tag {
+            background: rgba(33, 150, 243, 0.08);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #1a3a5c;
+            border: 1px solid rgba(33, 150, 243, 0.06);
+        }
+
+        /* Not Found */
+        .not-found {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .not-found .icon {
+            font-size: 4rem;
+            color: #1a73e8;
+            opacity: 0.3;
+            margin-bottom: 12px;
+        }
+        .not-found h3 {
+            font-size: 1.2rem;
+            color: #1a3a5c;
+            font-weight: 700;
+        }
+        .not-found p {
+            color: #4a6a8a;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ===== ERROR ===== */
+        .error-message {
+            background: rgba(244, 67, 54, 0.06);
+            border: 2px solid rgba(244, 67, 54, 0.12);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            color: #c62828;
+        }
+        .error-message.show {
+            display: flex;
+        }
+        .error-message i {
+            font-size: 1.2rem;
+        }
+        .error-message span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 460px) {
+            .app-container {
+                border-radius: 32px;
+            }
+            .search-box {
+                flex-direction: column;
+                background: transparent;
+                padding: 0;
+                border: none;
+                gap: 10px;
+            }
+            .search-box input {
+                background: rgba(255, 255, 255, 0.6);
+                border-radius: 60px;
+                padding: 14px 18px;
+                border: 2px solid rgba(33, 150, 243, 0.12);
+            }
+            .search-box button {
+                width: 100%;
+                justify-content: center;
+                padding: 16px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .wallet-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 4px;
+            }
+            .app-header .logo h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="float-bg">🌾</div>
+    <div class="float-bg">🌱</div>
+    <div class="float-bg">🌿</div>
+
+    <div class="app-container" id="app">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="logo">
+                <div class="icon"><i class="fas fa-seedling"></i></div>
+                <h1>কৃষি <span>প্ল্যাটফর্ম</span></h1>
+            </div>
+            <div class="subtitle"><i class="fas fa-user-check"></i> কৃষক প্রোফাইল যাচাই করুন</div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h2><i class="fas fa-search"></i> আপনার প্রোফাইল খুঁজুন</h2>
+            <p>আপনার নিবন্ধিত মোবাইল নম্বর দিন এবং আপনার প্রোফাইল দেখুন</p>
+
+            <div class="search-box">
+                <input type="tel" id="mobileInput" placeholder="মোবাইল নম্বর লিখুন (যেমন: 9876543210)" maxlength="10" />
+                <button id="searchBtn" onclick="searchFarmer()">
+                    <i class="fas fa-search"></i> খুঁজুন
+                </button>
+            </div>
+            <div class="search-hint">
+                <i class="fas fa-info-circle"></i> শুধুমাত্র ১০-অঙ্কের মোবাইল নম্বর দিন
+            </div>
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText">কৃষক খুঁজে পাওয়া যায়নি।</span>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-container" id="loadingContainer">
+            <div class="loading-spinner"></div>
+            <p>⏳ প্রোফাইল খুঁজে বের করা হচ্ছে...</p>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section" id="profileSection">
+            <!-- Profile Header -->
+            <div class="profile-header" id="profileHeader">
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h3 id="profileName">—</h3>
+                    <div class="farmer-id" id="profileId">—</div>
+                    <span class="status-badge" id="profileStatus">—</span>
+                </div>
+            </div>
+
+            <!-- Wallet -->
+            <div class="wallet-card">
+                <div>
+                    <div class="label"><i class="fas fa-wallet"></i> ওয়ালেট ব্যালেন্স</div>
+                    <div class="points"><i class="fas fa-coins"></i> <span id="walletPoints">০</span></div>
+                </div>
+                <div style="text-align:right;">
+                    <div class="label">বোনাস পয়েন্ট</div>
+                    <div style="color:white; font-size:1rem; font-weight:700;">+২০০০</div>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="label"><i class="fas fa-user-friends"></i> পিতা/স্বামী</div>
+                    <div class="value" id="profileFather">—</div>
+                </div>
+                <div class="info-card">
+                    <div class="label"><i class="fas fa-venus-mars"></i> লিঙ্গ</div>
+                    <div class="value" id="profileGender">—</div>
+                </div>
+                <div class="info-card">
+                    <div class="label"><i class="fas fa-calendar-alt"></i> বয়স</div>
+                    <div class="value" id="profileAge">—</div>
+                </div>
+                <div class="info-card">
+                    <div class="label"><i class="fas fa-id-card"></i> EPIC নম্বর</div>
+                    <div class="value" id="profileEpic">—</div>
+                </div>
+                <div class="info-card" style="grid-column: 1 / -1;">
+                    <div class="label"><i class="fas fa-map-marker-alt"></i> ঠিকানা</div>
+                    <div class="value" id="profileAddress">—</div>
+                </div>
+                <div class="info-card">
+                    <div class="label"><i class="fas fa-ruler-combined"></i> মোট জমি</div>
+                    <div class="value" id="profileLand">—</div>
+                </div>
+                <div class="info-card">
+                    <div class="label"><i class="fas fa-tint"></i> জলের উৎস</div>
+                    <div class="value" id="profileWater">—</div>
+                </div>
+                <div class="info-card" style="grid-column: 1 / -1;">
+                    <div class="label"><i class="fas fa-seedling"></i> ফসল</div>
+                    <div class="value" id="profileCrops">—</div>
+                </div>
+                <div class="info-card" style="grid-column: 1 / -1;">
+                    <div class="label"><i class="fas fa-tools"></i> নির্বাচিত সেবাসমূহ</div>
+                    <div class="services-tags" id="profileServices"></div>
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="doc-list">
+                <h4><i class="fas fa-file-alt"></i> ডকুমেন্ট আপলোডের অবস্থা</h4>
+                <div class="doc-item">
+                    <span class="name"><i class="fas fa-id-card"></i> ভোটার আইডি কার্ড</span>
+                    <span class="status" id="docVoter">—</span>
+                </div>
+                <div class="doc-item">
+                    <span class="name"><i class="fas fa-file-land"></i> জমির রেকর্ড কপি</span>
+                    <span class="status" id="docLand">—</span>
+                </div>
+                <div class="doc-item">
+                    <span class="name"><i class="fas fa-camera"></i> কৃষকের ছবি</span>
+                    <span class="status" id="docPhoto">—</span>
+                </div>
+            </div>
+
+            <!-- Registration Info -->
+            <div style="display:flex; justify-content:space-between; font-size:0.65rem; color:#5a7a9a; padding:4px 4px 0;">
+                <span>নিবন্ধন: <strong id="profileRegDate">—</strong></span>
+                <span>আইপি: <strong id="profileIP">—</strong></span>
+            </div>
+
+            <!-- Back Button -->
+            <button class="btn btn-secondary" style="margin-top:12px; width:100%; padding:14px 24px; border-radius:60px; font-weight:700; font-size:1rem; border:2px solid rgba(33,150,243,0.15); background:rgba(255,255,255,0.7); color:#1a3a5c; cursor:pointer; transition:0.3s; display:inline-flex; align-items:center; justify-content:center; gap:10px;" onmouseover="this.style.background='rgba(255,255,255,0.9)';" onmouseout="this.style.background='rgba(255,255,255,0.7)';" onclick="resetSearch()">
+                <i class="fas fa-arrow-left"></i> নতুন খোঁজ
+            </button>
+        </div>
+
+        <!-- Not Found -->
+        <div class="profile-section" id="notFoundSection">
+            <div class="not-found">
+                <div class="icon"><i class="fas fa-user-slash"></i></div>
+                <h3>কৃষক খুঁজে পাওয়া যায়নি</h3>
+                <p>আপনি যে মোবাইল নম্বর দিয়েছেন, তা আমাদের ডাটাবেসে নেই।<br />দয়া করে সঠিক নম্বর দিন অথবা নিবন্ধন করুন।</p>
+                <button class="btn btn-secondary" style="margin-top:16px; width:100%; padding:14px 24px; border-radius:60px; font-weight:700; font-size:1rem; border:2px solid rgba(33,150,243,0.15); background:rgba(255,255,255,0.7); color:#1a3a5c; cursor:pointer; transition:0.3s; display:inline-flex; align-items:center; justify-content:center; gap:10px;" onmouseover="this.style.background='rgba(255,255,255,0.9)';" onmouseout="this.style.background='rgba(255,255,255,0.7)';" onclick="resetSearch()">
+                    <i class="fas fa-arrow-left"></i> নতুন খোঁজ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONFIGURATION
+        // ============================================================
+        // ⚠️ IMPORTANT: Replace with your Google Apps Script Web App URL
+        const GOOGLE_SHEETS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyYcHkwtSmzpeYYEo3PeyO0sa_ORktDgI0a3cHmUQyLSGXauHKuiO_HUeq3AGQzTFYH/exec';
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const mobileInput = document.getElementById('mobileInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const loadingContainer = document.getElementById('loadingContainer');
+        const profileSection = document.getElementById('profileSection');
+        const notFoundSection = document.getElementById('notFoundSection');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+
+        // ============================================================
+        // SEARCH FUNCTION
+        // ============================================================
+        function searchFarmer() {
+            const mobile = mobileInput.value.trim();
+
+            // Validation
+            if (!mobile) {
+                showError('দয়া করে আপনার মোবাইল নম্বর লিখুন।');
+                return;
+            }
+            if (mobile.length < 10 || !/^\d{10}$/.test(mobile)) {
+                showError('দয়া করে সঠিক ১০-অঙ্কের মোবাইল নম্বর লিখুন।');
+                return;
+            }
+
+            // Hide previous results
+            hideError();
+            profileSection.classList.remove('show');
+            notFoundSection.classList.remove('show');
+
+            // Show loading
+            loadingContainer.classList.add('show');
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> খুঁজছি...';
+
+            // Check if URL is configured
+            if (GOOGLE_SHEETS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+                setTimeout(() => {
+                    loadingContainer.classList.remove('show');
+                    searchBtn.disabled = false;
+                    searchBtn.innerHTML = '<i class="fas fa-search"></i> খুঁজুন';
+                    showError('⚠️ গুগল শিটস সংযোগ কনফিগার করা হয়নি।<br />দয়া করে GOOGLE_SHEETS_SCRIPT_URL আপডেট করুন।');
+                }, 500);
+                return;
+            }
+
+            // Call Google Apps Script
+            const url = GOOGLE_SHEETS_SCRIPT_URL + '?action=getFarmer&mobile=' + mobile;
+
+            fetch(url, {
+                method: 'GET',
+                cache: 'no-cache'
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                loadingContainer.classList.remove('show');
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = '<i class="fas fa-search"></i> খুঁজুন';
+
+                if (data.success && data.data) {
+                    displayProfile(data.data);
+                } else {
+                    notFoundSection.classList.add('show');
+                }
+            })
+            .catch(error => {
+                loadingContainer.classList.remove('show');
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = '<i class="fas fa-search"></i> খুঁজুন';
+                console.error('Error:', error);
+                showError('সার্ভার সংযোগে সমস্যা হয়েছে। দয়া করে আবার চেষ্টা করুন।');
+            });
+        }
+
+        // ============================================================
+        // DISPLAY PROFILE
+        // ============================================================
+        function displayProfile(data) {
+            // Profile Header
+            document.getElementById('profileName').textContent = data.fullName || '—';
+            document.getElementById('profileId').textContent = data.farmerId || '—';
+
+            // Status with blinking dot
+            const status = data.status || 'Pending';
+            const statusEl = document.getElementById('profileStatus');
+            statusEl.className = 'status-badge ' + status.toLowerCase();
+            const dot = document.createElement('span');
+            dot.className = 'status-dot';
+            if (status.toLowerCase() === 'active') {
+                dot.classList.add('active');
+            }
+            statusEl.innerHTML = '';
+            statusEl.appendChild(dot);
+            statusEl.appendChild(document.createTextNode(' ' + status));
+
+            // Avatar
+            const avatar = document.getElementById('profileAvatar');
+            if (data.profilePhotoUrl) {
+                avatar.innerHTML = `<img src="${data.profilePhotoUrl}" alt="ছবি" />`;
+            } else {
+                avatar.innerHTML = '<i class="fas fa-user"></i>';
+            }
+
+            // Wallet
+            document.getElementById('walletPoints').textContent = data.walletPoints || '০';
+
+            // Personal Info
+            document.getElementById('profileFather').textContent = data.fatherName || '—';
+            document.getElementById('profileGender').textContent = data.gender || '—';
+            document.getElementById('profileAge').textContent = data.age || '—';
+            document.getElementById('profileEpic').textContent = data.epicNumber || '—';
+
+            // Address
+            const addressParts = [
+                data.village,
+                data.block,
+                data.district,
+                data.state
+            ].filter(p => p && p !== 'প্রদান করা হয়নি' && p !== '—');
+            document.getElementById('profileAddress').textContent = addressParts.join(', ') || '—';
+
+            // Farm
+            document.getElementById('profileLand').textContent = (data.totalLand ? data.totalLand + ' ' + (data.landUnit || '') : '—');
+            document.getElementById('profileWater').textContent = data.waterSource || '—';
+
+            // Crops
+            const crops = [data.mainCrop, data.secondCrop, data.currentCrop]
+                .filter(c => c && c !== 'প্রদান করা হয়নি' && c !== '—');
+            document.getElementById('profileCrops').textContent = crops.join(', ') || '—';
+
+            // Services
+            const servicesContainer = document.getElementById('profileServices');
+            servicesContainer.innerHTML = '';
+            const services = (data.services || '').split(',').map(s => s.trim()).filter(s => s);
+            if (services.length > 0) {
+                services.forEach(service => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag';
+                    tag.textContent = service;
+                    servicesContainer.appendChild(tag);
+                });
+            } else {
+                servicesContainer.innerHTML = '<span style="font-size:0.8rem; color:#5a7a9a;">কোন সেবা নির্বাচিত হয়নি</span>';
+            }
+
+            // Documents
+            const docStatus = (status) => {
+                if (status === 'আপলোড করা হয়েছে' || status === 'Uploaded') {
+                    return '<span class="status uploaded"><i class="fas fa-check-circle"></i> আপলোড করা হয়েছে</span>';
+                }
+                return '<span class="status pending"><i class="fas fa-clock"></i> অপেক্ষমান</span>';
+            };
+            document.getElementById('docVoter').innerHTML = docStatus(data.voterDoc);
+            document.getElementById('docLand').innerHTML = docStatus(data.landDoc);
+            document.getElementById('docPhoto').innerHTML = docStatus(data.farmerPhoto);
+
+            // Registration Date
+            document.getElementById('profileRegDate').textContent = data.registrationDate || '—';
+            document.getElementById('profileIP').textContent = data.ipAddress || '—';
+
+            // Show profile
+            profileSection.classList.add('show');
+        }
+
+        // ============================================================
+        // UTILITY FUNCTIONS
+        // ============================================================
+        function showError(msg) {
+            errorText.innerHTML = msg;
+            errorMessage.classList.add('show');
+        }
+
+        function hideError() {
+            errorMessage.classList.remove('show');
+        }
+
+        function resetSearch() {
+            profileSection.classList.remove('show');
+            notFoundSection.classList.remove('show');
+            hideError();
+            mobileInput.value = '';
+            mobileInput.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // ENTER KEY SUPPORT
+        // ============================================================
+        mobileInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                searchFarmer();
+            }
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        console.log('🌾 Krishi Platform - Farmer Profile Lookup');
+        console.log('📊 Google Sheets URL:', GOOGLE_SHEETS_SCRIPT_URL);
+
+        // Auto-focus on mobile input
+        mobileInput.focus();
+    </script>
+
+</body>
+</html>
